@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js-ts:
+    name: TypeScript, Biome & Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript typecheck
+        run: pnpm typecheck
+
+      - name: Biome lint and format check
+        run: pnpm lint
+
+      - name: Workspace unit tests
+        run: pnpm test
+
+      - name: Production web build
+        run: pnpm build
+
+  python:
+    name: Python 3.12 Ruff, Mypy & Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python from .python-version
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: ".python-version"
+
+      - name: Sync etl environment
+        run: uv sync --directory etl --frozen
+
+      - name: Sync api environment
+        run: uv sync --directory apps/api --frozen
+
+      - name: Ruff lint (etl)
+        run: uv run --directory etl --no-sync ruff check .
+
+      - name: Mypy typecheck (etl)
+        run: uv run --directory etl --no-sync mypy .
+
+      - name: Pytest (etl offline contract suite)
+        # etl/data/raw/ (~93 MB) is .gitignore'd; raw-data SHA-256 fetching belongs to T04.
+        # Full 198-test suite (including the 3 raw-file tests) runs locally via `uv run --directory etl pytest`.
+        run: >
+          uv run --directory etl --no-sync pytest -k
+          "not (test_all_five_raw_artifacts_match_byte_size_sha256_and_git_blob_sha1 or test_edge_25_records_trace_verbatim_to_immutable_raw_files or test_full_dataset_audit_counts_reproducible)"
+
+      - name: Ruff lint (api)
+        run: uv run --directory apps/api --no-sync ruff check .
+
+      - name: Mypy typecheck (api)
+        run: uv run --directory apps/api --no-sync mypy .
+
+      - name: Pytest (api)
+        run: uv run --directory apps/api --no-sync pytest
