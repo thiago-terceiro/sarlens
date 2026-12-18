@@ -1,0 +1,4406 @@
+{
+  "schema_version": "1.0.0",
+  "ticket_id": "T00B",
+  "provenance_ref": {
+    "provenance_file": "etl/fixtures/moonshot_source_provenance.json",
+    "postera_commit_sha": "06c1a333dd6a6a80846ef57176489ef91ce39771",
+    "asap_commit_sha": "bb7317c5f8c122de5190fbaf7fc9e92d1077841b",
+    "file_sha256_by_filename": {
+      "covid_submissions_all_info.csv": "7441ab81a0075db24a3d4f5e73d2ff140b1ed70f2b7a69918e76630630e79da4",
+      "suspected_SMILES.csv": "91e693faf5b80e95f5eee88b7520a18d3c2afe4f1664e9f92ebcb1e8bedfdf38",
+      "lib/scr/solubility_data.json": "9cccfac39662850646224840c8b4b2d1814c8439c5a382e90eee4b2455c70791",
+      "cdd_noncovalent_dates_2023_10_18_filt.csv": "777bd6b55260542438e6c464d9190234b684385b42f40c35db967b10cc2f0cef",
+      "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv": "1ebfc80cfc112483347c2b060b17a7df04bca36701a6d319ca182084b58302fd"
+    }
+  },
+  "sampling_methodology": {
+    "design": "Deterministic stratified non-random edge-case selection (lowest ascending CID within each required T00B AC-1 stratum, zero duplicates).",
+    "sample_size": 25,
+    "extrapolation_prohibited": true,
+    "notes": "Compounds were selected intentionally to stress-test contract boundaries and surface upstream data defects; prevalence rates in this 25-compound cohort must NOT be extrapolated to the full Moonshot dataset. Full-dataset empirical counts are reported separately in dataset_audit_summary."
+  },
+  "dataset_audit_summary": {
+    "covid_submissions_all_info.csv": {
+      "total_columns": 277,
+      "duplicate_column_names": [
+        "creator",
+        "rationale",
+        "fragments",
+        "covalent_warhead"
+      ],
+      "total_data_rows": 20997,
+      "unique_cids": 20996,
+      "duplicate_cids_count": 1,
+      "invalid_smiles_count": 1,
+      "f_avg_ic50_nonempty_rows": 2260,
+      "r_avg_ic50_nonempty_rows": 877,
+      "f_curve_ic50_nonempty_rows": 2317,
+      "r_curve_ic50_nonempty_rows": 909,
+      "dual_f_and_r_ic50_cids": 662,
+      "r_curve_conflicts_gt_0_5_log10": 13,
+      "f_curve_conflicts_gt_0_5_log10": 0,
+      "relative_solubility_at_20_uM_nonempty": 0,
+      "relative_solubility_at_100_uM_nonempty": 0,
+      "f_inhibition_at_20_uM_nonempty": 0,
+      "f_inhibition_at_50_uM_nonempty": 0,
+      "r_inhibition_at_20_uM_nonempty": 0,
+      "r_inhibition_at_50_uM_nonempty": 0,
+      "f_avg_pIC50_nonempty": 0,
+      "trypsin_ic50_nonempty": 163,
+      "nmr_std_ratio_nonempty": 0,
+      "structure_id_nonempty": 312
+    },
+    "suspected_SMILES.csv": {
+      "total_data_rows": 2882,
+      "unique_batch_ids": 2641,
+      "unique_cdd_ids": 2641,
+      "duplicate_batch_id_count": 190,
+      "why_suspected_smiles_values": {
+        "shipment_SMILES": 2882
+      },
+      "diverge_canonical_isomeric": 143,
+      "diverge_canonical_connectivity": 98,
+      "stereo_suspected_breakdown": {
+        "unresolved_mixture_racemate": 1331,
+        "unknown_absolute_stereo": 218,
+        "defined_single_isomer": 126,
+        "known_relative_stereo": 15,
+        "achiral": 1192
+      },
+      "weizmann_fluorescence_replicate_conflicts_gt_0_5_log10": 12,
+      "chiral_separation_batch_fraction_provenance_rows": 0
+    },
+    "lib/scr/solubility_data.json": {
+      "total_records": 2880,
+      "unique_cdd_molecules": 762,
+      "records_at_20_uM": 1440,
+      "records_at_100_uM": 1440,
+      "overlap_with_main_csv_cdd_mol_id": 759
+    },
+    "cdd_noncovalent_dates_2023_10_18_filt.csv": {
+      "total_data_rows": 2146,
+      "unique_canonical_postera_ids": 1889,
+      "semiquant_counts": {
+        "Weak": 670,
+        "Quant": 1450,
+        "Strong": 26
+      },
+      "overlap_with_postera_covalent_warhead_flags": 64
+    },
+    "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv": {
+      "total_data_rows": 803,
+      "unique_canonical_postera_ids": 803,
+      "semiquant_counts": {
+        "Weak": 338,
+        "Quant": 462,
+        "Strong": 3
+      }
+    }
+  },
+  "compounds": [
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "JON-UIO-82a15e73-12",
+        "compound_id": "moonshot-mpro:JON-UIO-82a15e73-12",
+        "canonical_cid": "JON-UIO-82a15e73-12",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "invalid_smiles_upstream_defect"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 10978,
+          "key_column": "CID",
+          "key_value": "JON-UIO-82a15e73-12"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "C[C@H](NC(=O)CF)c1cc(F)cc(-c2ccc([PH](N)(=O)=O)cc2)c1",
+        "registration_smiles_raw": "C[C@H](NC(=O)CF)c1cc(F)cc(-c2ccc([PH](N)(=O)=O)cc2)c1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "OZZUFHKSNGDYFS-JTQLQIEISA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0010597",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": null,
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": null,
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "80144699.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": "invalid_smiles",
+          "selected_smiles_raw": null,
+          "registration_smiles_raw": "C[C@H](NC(=O)CF)c1cc(F)cc(-c2ccc([PH](N)(=O)=O)cc2)c1",
+          "suspected_smiles_raw": null,
+          "structure_source": null,
+          "structure_identity_status": null,
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "no_rdkit_valid_smiles_available"
+        },
+        "effective_stereo_status": null,
+        "main_f_avg_derived": null,
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-c59291d4-1",
+        "compound_id": "moonshot-mpro:ALP-POS-c59291d4-1",
+        "canonical_cid": "ALP-POS-c59291d4-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "nephelometry_20_100_uM_low"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 6597,
+          "key_column": "CID",
+          "key_value": "ALP-POS-c59291d4-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2060,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-c59291d4-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 2023,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-c59291d4-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 61,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-c59291d4-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1547,
+          "key_column": "molecule",
+          "key_value": "76741788"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 2219,
+          "key_column": "molecule",
+          "key_value": "76741788"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(Cn1nnc2ccccc21)N(Cc1ccsc1)c1ccc(-c2ccccc2)cc1",
+        "registration_smiles_raw": "O=C(Cn1nnc2ccccc12)N(Cc1ccsc1)c1ccc(cc1)-c1ccccc1",
+        "suspected_smiles_raw": "O=C(Cn1nnc2ccccc21)N(Cc1ccsc1)c1ccc(-c2ccccc2)cc1",
+        "shipment_smiles_raw": "O=C(CN1N=NC=2C=CC=CC12)N(CC=3C=CSC3)C=4C=CC(=CC4)C=5C=CC=CC5",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "BRLBTOJQLXGOHO-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-c59291d4-1"
+        ],
+        "cdd_id": "CVD-0006350",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "5.320261863177745",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2060,
+              "weizmann_ic50_uM_raw": "5.32",
+              "weizmann_avg_ic50_uM_raw": "5.32",
+              "weizmann_avg_pic50_raw": "5.3"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 2023,
+              "ic50_uM_raw": "5.32",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "0.745",
+              "cdd_curve_class_raw": "1.3"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "76741788.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 1547,
+              "cdd_record_id": 433653073,
+              "molecule": 76741788,
+              "batch": 78210832,
+              "run": 390888,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 0.64,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "mid"
+            },
+            {
+              "json_record_index": 2219,
+              "cdd_record_id": 433654116,
+              "molecule": 76741788,
+              "batch": 78210832,
+              "run": 390888,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.5,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "low"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(Cn1nnc2ccccc21)N(Cc1ccsc1)c1ccc(-c2ccccc2)cc1",
+          "registration_smiles_raw": "O=C(Cn1nnc2ccccc12)N(Cc1ccsc1)c1ccc(cc1)-c1ccccc1",
+          "suspected_smiles_raw": "O=C(Cn1nnc2ccccc21)N(Cc1ccsc1)c1ccc(-c2ccccc2)cc1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 5.274066991213547,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 5.320261863177745,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.274088367704952,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_2060"
+          ]
+        },
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 2023,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 5.274088367704952,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 5.32,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-0daf6b7e-11",
+        "compound_id": "moonshot-mpro:AAR-POS-0daf6b7e-11",
+        "canonical_cid": "LON-WEI-8f408cad-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "nephelometry_20_100_uM_high",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4674,
+          "key_column": "CID",
+          "key_value": "AAR-POS-0daf6b7e-11"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 122,
+          "key_column": "molecule",
+          "key_value": "75710004"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 282,
+          "key_column": "molecule",
+          "key_value": "75710004"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 450,
+          "key_column": "molecule",
+          "key_value": "75710004"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 610,
+          "key_column": "molecule",
+          "key_value": "75710004"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(CCl)Nc1cccc(N2CCCC2=O)c1",
+        "registration_smiles_raw": "O=C(CCl)Nc1cccc(N2CCCC2=O)c1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "ZLKNMNXYMFJRNP-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0001862",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "70.34736336505617",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "99.0",
+          "main_csv_r_curve_ic50_raw": "[99]",
+          "r_curve_ic50_parsed_list": [
+            99.0
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75710004.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 122,
+              "cdd_record_id": 415938322,
+              "molecule": 75710004,
+              "batch": 76913709,
+              "run": 369795,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 282,
+              "cdd_record_id": 415938482,
+              "molecule": 75710004,
+              "batch": 76913709,
+              "run": 369795,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 450,
+              "cdd_record_id": 417357619,
+              "molecule": 75710004,
+              "batch": 77780114,
+              "run": 371698,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 610,
+              "cdd_record_id": 417357939,
+              "molecule": 75710004,
+              "batch": 77780114,
+              "run": 371698,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(CCl)Nc1cccc(N2CCCC2=O)c1",
+          "registration_smiles_raw": "O=C(CCl)Nc1cccc(N2CCCC2=O)c1",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.152752175378709,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 70.34736336505617,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.00436480540245,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "EDG-MED-971238d3-5",
+        "compound_id": "moonshot-mpro:EDG-MED-971238d3-5",
+        "canonical_cid": "EDG-MED-971238d3-5",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "diverging_suspected_unknown_absolute_stereo"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 15137,
+          "key_column": "CID",
+          "key_value": "EDG-MED-971238d3-5"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1415,
+          "key_column": "batch_ID",
+          "key_value": "EDG-MED-971238d3-5"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1510,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "EDG-MED-971238d3-5"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 170,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "EDG-MED-971238d3-5"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "NC[C@@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21",
+        "registration_smiles_raw": "NC[C@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+        "suspected_smiles_raw": "Cl.Cl.NC[C@@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+        "shipment_smiles_raw": "Cl.Cl.NC[C@]1(CCOC=2C=CC(Cl)=CC21)C(=O)NC=3C=NC=C4C=CC=CC34 |o1:4,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "ILSGMAUMNXSNQB-FQEVSTJZSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "EDG-MED-971238d3-5"
+        ],
+        "cdd_id": "CVD-0014513",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "5.0205683897759386",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1415,
+              "weizmann_ic50_uM_raw": "5.02",
+              "weizmann_avg_ic50_uM_raw": "5.02",
+              "weizmann_avg_pic50_raw": "5.3"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1510,
+              "ic50_uM_raw": "5.02",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.05",
+              "cdd_curve_class_raw": "1.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "83697622.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "Cl.Cl.NC[C@@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+          "registration_smiles_raw": "NC[C@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+          "suspected_smiles_raw": "Cl.Cl.NC[C@@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "unknown_absolute_stereo",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 5.299247112621994,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 5.0205683897759386,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.29929628285498,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1415"
+          ]
+        },
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1510,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 5.29929628285498,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 5.02,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "MAT-POS-2bb0cf2b-1",
+        "compound_id": "moonshot-mpro:MAT-POS-2bb0cf2b-1",
+        "canonical_cid": "MAT-POS-2bb0cf2b-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "diverging_suspected_unknown_absolute_stereo"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 15931,
+          "key_column": "CID",
+          "key_value": "MAT-POS-2bb0cf2b-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1325,
+          "key_column": "batch_ID",
+          "key_value": "MAT-POS-2bb0cf2b-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1357,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "MAT-POS-2bb0cf2b-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 382,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "MAT-POS-2bb0cf2b-1"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "NC[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21",
+        "registration_smiles_raw": "NC[C@@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+        "suspected_smiles_raw": "Cl.Cl.NC[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+        "shipment_smiles_raw": "Cl.Cl.NC[C@@]1(CCOC=2C=CC(Cl)=CC21)C(=O)NC=3C=NC=C4C=CC=CC34 |o1:4,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "ILSGMAUMNXSNQB-HXUWFJFHSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "MAT-POS-2bb0cf2b-1"
+        ],
+        "cdd_id": "CVD-0015213",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "82.24059560214003",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1325,
+              "weizmann_ic50_uM_raw": "82.2",
+              "weizmann_avg_ic50_uM_raw": "82.2",
+              "weizmann_avg_pic50_raw": "4.1"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1357,
+              "ic50_uM_raw": "82.2",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.38",
+              "cdd_curve_class_raw": "2.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "85961372.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "Cl.Cl.NC[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+          "registration_smiles_raw": "NC[C@@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+          "suspected_smiles_raw": "Cl.Cl.NC[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:4|",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "unknown_absolute_stereo",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.084913753093618,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 82.24059560214003,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.0851281824599495,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1325"
+          ]
+        },
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1357,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.0851281824599495,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 82.2,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "MAT-POS-3b97339c-2",
+        "compound_id": "moonshot-mpro:MAT-POS-3b97339c-2",
+        "canonical_cid": "MAT-POS-3b97339c-2",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "diverging_suspected_unknown_absolute_stereo"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 16790,
+          "key_column": "CID",
+          "key_value": "MAT-POS-3b97339c-2"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1158,
+          "key_column": "batch_ID",
+          "key_value": "MAT-POS-3b97339c-2"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1101,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "MAT-POS-3b97339c-2"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 386,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "MAT-POS-3b97339c-2"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "N[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21",
+        "registration_smiles_raw": "N[C@@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+        "suspected_smiles_raw": "Cl.N[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:2|",
+        "shipment_smiles_raw": "Cl.N[C@@]1(CCOC=2C=CC(Cl)=CC21)C(=O)NC=3C=NC=C4C=CC=CC34 |o1:2,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "RPJBJMKATYTDKW-LJQANCHMSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "MAT-POS-3b97339c-2"
+        ],
+        "cdd_id": "CVD-0016321",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "0.47273872753906643",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1158,
+              "weizmann_ic50_uM_raw": "0.473",
+              "weizmann_avg_ic50_uM_raw": "0.473",
+              "weizmann_avg_pic50_raw": "6.3"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1101,
+              "ic50_uM_raw": "0.473",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.28",
+              "cdd_curve_class_raw": "1.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "86523544.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "Cl.N[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:2|",
+          "registration_smiles_raw": "N[C@@]1(CCOc2ccc(Cl)cc12)C(=O)Nc1cncc2ccccc12",
+          "suspected_smiles_raw": "Cl.N[C@]1(C(=O)Nc2cncc3ccccc23)CCOc2ccc(Cl)cc21 |o1:2|",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "unknown_absolute_stereo",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 6.325378818116868,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 0.47273872753906643,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 6.325138859262188,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1158"
+          ]
+        },
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1101,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 6.325138859262188,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 0.473,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "FRA-BIO-8bf1eac9-10",
+        "compound_id": "moonshot-mpro:FRA-BIO-8bf1eac9-10",
+        "canonical_cid": "FRA-BIO-8bf1eac9-10",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "diverging_suspected_known_relative_stereo",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 2316,
+          "key_column": "CID",
+          "key_value": "FRA-BIO-8bf1eac9-10"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2804,
+          "key_column": "batch_ID",
+          "key_value": "FRA-BIO-8bf1eac9-10"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1888,
+          "key_column": "molecule",
+          "key_value": "75709313"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 2560,
+          "key_column": "molecule",
+          "key_value": "75709313"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(NCc1ccccc1OCCO)C(=O)N[C@H]1C[C@H]1C1CCOCC1",
+        "registration_smiles_raw": "OCCOc1ccccc1CNC(=O)C(=O)N[C@H]1C[C@H]1C1CCOCC1",
+        "suspected_smiles_raw": "O=C(NCc1ccccc1OCCO)C(=O)N[C@@H]1C[C@H]1C1CCOCC1 |&1:17,19|",
+        "shipment_smiles_raw": "OCCOC=1C=CC=CC1CNC(=O)C(=O)N[C@@H]2C[C@H]2C3CCOCC3 |&1:17,19,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "CPJJAKKZANSLEJ-HOTGVXAUSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "FRA-BIO-8bf1eac9-10"
+        ],
+        "cdd_id": "CVD-0001171",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": null,
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": null,
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2804,
+              "weizmann_ic50_uM_raw": null,
+              "weizmann_avg_ic50_uM_raw": null,
+              "weizmann_avg_pic50_raw": null
+            }
+          ],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75709313.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 1888,
+              "cdd_record_id": 433653755,
+              "molecule": 75709313,
+              "batch": 76912985,
+              "run": 390888,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.01,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 2560,
+              "cdd_record_id": 433654798,
+              "molecule": 75709313,
+              "batch": 76912985,
+              "run": 390888,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(NCc1ccccc1OCCO)C(=O)N[C@@H]1C[C@H]1C1CCOCC1 |&1:17,19|",
+          "registration_smiles_raw": "OCCOc1ccccc1CNC(=O)C(=O)N[C@H]1C[C@H]1C1CCOCC1",
+          "suspected_smiles_raw": "O=C(NCc1ccccc1OCCO)C(=O)N[C@@H]1C[C@H]1C1CCOCC1 |&1:17,19|",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "known_relative_stereo",
+        "main_f_avg_derived": null,
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "GIA-UNK-d2defdc3-1",
+        "compound_id": "moonshot-mpro:GIA-UNK-d2defdc3-1",
+        "canonical_cid": "GIA-UNK-d2defdc3-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "diverging_suspected_known_relative_stereo",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 675,
+          "key_column": "CID",
+          "key_value": "GIA-UNK-d2defdc3-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2772,
+          "key_column": "batch_ID",
+          "key_value": "GIA-UNK-d2defdc3-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 847,
+          "key_column": "molecule",
+          "key_value": "75709460"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1231,
+          "key_column": "molecule",
+          "key_value": "75709460"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(NC1CCCCC1NC(=O)C1CCCCC1)c1ccncc1",
+        "registration_smiles_raw": "O=C(NC1CCCCC1NC(=O)c1ccncc1)C1CCCCC1",
+        "suspected_smiles_raw": "O=C(N[C@@H]1CCCC[C@H]1NC(=O)C1CCCCC1)c1ccncc1 |&1:3,8|",
+        "shipment_smiles_raw": "O=C(N[C@@H]1CCCC[C@H]1NC(=O)C=2C=CN=CC2)C3CCCCC3 |&1:3,8,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "PMDNLMBAVMFKCX-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "GIA-UNK-d2defdc3-1"
+        ],
+        "cdd_id": "CVD-0001318",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": null,
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": null,
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2772,
+              "weizmann_ic50_uM_raw": null,
+              "weizmann_avg_ic50_uM_raw": null,
+              "weizmann_avg_pic50_raw": null
+            }
+          ],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75709460.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 847,
+              "cdd_record_id": 420989527,
+              "molecule": 75709460,
+              "batch": 76913133,
+              "run": 377153,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 1231,
+              "cdd_record_id": 420990191,
+              "molecule": 75709460,
+              "batch": 76913133,
+              "run": 377153,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(N[C@@H]1CCCC[C@H]1NC(=O)C1CCCCC1)c1ccncc1 |&1:3,8|",
+          "registration_smiles_raw": "O=C(NC1CCCCC1NC(=O)c1ccncc1)C1CCCCC1",
+          "suspected_smiles_raw": "O=C(N[C@@H]1CCCC[C@H]1NC(=O)C1CCCCC1)c1ccncc1 |&1:3,8|",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "known_relative_stereo",
+        "main_f_avg_derived": null,
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-ce760d3f-4",
+        "compound_id": "moonshot-mpro:ALP-POS-ce760d3f-4",
+        "canonical_cid": "ALP-POS-ce760d3f-4",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "conflicting_replicates_fluorescence",
+        "unknown_absolute_stereo"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 15128,
+          "key_column": "CID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1421,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1422,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1514,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1515,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 69,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-ce760d3f-4"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(Nc1c[n+]([O-])cc2ccccc12)[C@H]1CCOc2ccc(Cl)cc21",
+        "registration_smiles_raw": "[O-][n+]1cc(NC(=O)[C@H]2CCOc3ccc(Cl)cc23)c2ccccc2c1",
+        "suspected_smiles_raw": "O=C(Nc1c[n+]([O-])cc2ccccc12)[C@H]1CCOc2ccc(Cl)cc21 |o1:14|",
+        "shipment_smiles_raw": "[O-][N+]=1C=C(NC(=O)[C@H]2CCOC=3C=CC(Cl)=CC23)C=4C=CC=CC4C1 |o1:7,r|",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "CJFRFTLFKMUSPS-HNNXBMFYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-ce760d3f-4"
+        ],
+        "cdd_id": "CVD-0014505",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "30.891843036313553",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1421,
+              "weizmann_ic50_uM_raw": "48.1",
+              "weizmann_avg_ic50_uM_raw": "30.9",
+              "weizmann_avg_pic50_raw": "4.5"
+            },
+            {
+              "csv_data_row_index": 1422,
+              "weizmann_ic50_uM_raw": "13.7",
+              "weizmann_avg_ic50_uM_raw": "30.9",
+              "weizmann_avg_pic50_raw": "4.5"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1514,
+              "ic50_uM_raw": "48.1",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.07",
+              "cdd_curve_class_raw": "2.1"
+            },
+            {
+              "csv_data_row_index": 1515,
+              "ic50_uM_raw": "13.7",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.57",
+              "cdd_curve_class_raw": "1.3"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "83697614.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(Nc1c[n+]([O-])cc2ccccc12)[C@H]1CCOc2ccc(Cl)cc21 |o1:14|",
+          "registration_smiles_raw": "[O-][n+]1cc(NC(=O)[C@H]2CCOc3ccc(Cl)cc23)c2ccccc2c1",
+          "suspected_smiles_raw": "O=C(Nc1c[n+]([O-])cc2ccccc12)[C@H]1CCOc2ccc(Cl)cc21 |o1:14|",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unknown_absolute_stereo",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.510156180509701,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 30.891843036313553,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.590567178234881,
+          "derived_qualifier": "=",
+          "n_total_replicates": 2,
+          "n_uncensored_replicates": 2,
+          "replicate_conflict_flag": true,
+          "replicate_spread_log10": 0.5454245092174252,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1421",
+            "susp_row_1422"
+          ]
+        },
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1514,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.317854923626168,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 48.1,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          },
+          {
+            "csv_data_row_index": 1515,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.863279432843593,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 13.7,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "DUN-NEW-f8ce3686-23",
+        "compound_id": "moonshot-mpro:DUN-NEW-f8ce3686-23",
+        "canonical_cid": "DUN-NEW-f8ce3686-23",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "conflicting_replicates_fluorescence",
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 346,
+          "key_column": "CID",
+          "key_value": "DUN-NEW-f8ce3686-23"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2809,
+          "key_column": "batch_ID",
+          "key_value": "DUN-NEW-f8ce3686-23"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2810,
+          "key_column": "batch_ID",
+          "key_value": "DUN-NEW-f8ce3686-23"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2811,
+          "key_column": "batch_ID",
+          "key_value": "DUN-NEW-f8ce3686-23"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1618,
+          "key_column": "molecule",
+          "key_value": "75709254"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 2290,
+          "key_column": "molecule",
+          "key_value": "75709254"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(CCl)Nc1nc2c(S(=O)(=O)NCCc3ccccc3)cccc2s1",
+        "registration_smiles_raw": "ClCC(=O)Nc1nc2c(cccc2s1)S(=O)(=O)NCCc1ccccc1",
+        "suspected_smiles_raw": "O=C(CCl)Nc1nc2c(S(=O)(=O)NCCc3ccccc3)cccc2s1",
+        "shipment_smiles_raw": "ClCC(=O)NC1=NC=2C(=CC=CC2S1)S(=O)(=O)NCCC=3C=CC=CC3",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "GNIFKHXEAFAXDF-UHFFFAOYSA-N",
+        "structure_id_raw": "x10899"
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "DUN-NEW-f8ce3686-23"
+        ],
+        "cdd_id": "CVD-0001112",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "True",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "18.90278925520038",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan, nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2809,
+              "weizmann_ic50_uM_raw": "37.5",
+              "weizmann_avg_ic50_uM_raw": "18.9",
+              "weizmann_avg_pic50_raw": "4.7"
+            },
+            {
+              "csv_data_row_index": 2810,
+              "weizmann_ic50_uM_raw": "14.2",
+              "weizmann_avg_ic50_uM_raw": "18.9",
+              "weizmann_avg_pic50_raw": "4.7"
+            },
+            {
+              "csv_data_row_index": 2811,
+              "weizmann_ic50_uM_raw": "5.03",
+              "weizmann_avg_ic50_uM_raw": "18.9",
+              "weizmann_avg_pic50_raw": "4.7"
+            }
+          ],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "8.547621255177095",
+          "main_csv_r_curve_ic50_raw": "[8.547621255177095]",
+          "r_curve_ic50_parsed_list": [
+            8.547621255177095
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75709254.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 1618,
+              "cdd_record_id": 433653215,
+              "molecule": 75709254,
+              "batch": 76912921,
+              "run": 390888,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 0.89,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 2290,
+              "cdd_record_id": 433654258,
+              "molecule": 75709254,
+              "batch": 76912921,
+              "run": 390888,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.66,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "mid"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(CCl)Nc1nc2c(S(=O)(=O)NCCc3ccccc3)cccc2s1",
+          "registration_smiles_raw": "ClCC(=O)Nc1nc2c(cccc2s1)S(=O)(=O)NCCc1ccccc1",
+          "suspected_smiles_raw": "O=C(CCl)Nc1nc2c(S(=O)(=O)NCCc3ccccc3)cccc2s1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.72347410753231,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 18.90278925520038,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.847711655616943,
+          "derived_qualifier": "=",
+          "n_total_replicates": 3,
+          "n_uncensored_replicates": 3,
+          "replicate_conflict_flag": true,
+          "replicate_spread_log10": 0.8724632826717915,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_2809",
+            "susp_row_2810",
+            "susp_row_2811"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.068154729656165,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-ce760d3f-8",
+        "compound_id": "moonshot-mpro:ALP-POS-ce760d3f-8",
+        "canonical_cid": "ALP-POS-ce760d3f-8",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "conflicting_replicates_rapidfire",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 15132,
+          "key_column": "CID",
+          "key_value": "ALP-POS-ce760d3f-8"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1418,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-ce760d3f-8"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1513,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-ce760d3f-8"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C1C(c2ccc(Cl)cc2)CCCN1c1cncc2ccccc12",
+        "registration_smiles_raw": "Clc1ccc(cc1)C1CCCN(C1=O)c1cncc2ccccc12",
+        "suspected_smiles_raw": "O=C1C(c2ccc(Cl)cc2)CCCN1c1cncc2ccccc12",
+        "shipment_smiles_raw": "ClC=1C=CC(=CC1)C2CCCN(C2=O)C=3C=NC=C4C=CC=CC34",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "SHKWJYBWRXZSMY-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-ce760d3f-8"
+        ],
+        "cdd_id": "CVD-0014508",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "78.20944246678516",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1418,
+              "weizmann_ic50_uM_raw": "78.2",
+              "weizmann_avg_ic50_uM_raw": "78.2",
+              "weizmann_avg_pic50_raw": "4.1"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1513,
+              "ic50_uM_raw": "78.2",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.23",
+              "cdd_curve_class_raw": "2.3"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "16.536515466195038",
+          "main_csv_r_curve_ic50_raw": "[16.536515466195038, 58.43325536517149]",
+          "r_curve_ic50_parsed_list": [
+            16.536515466195038,
+            58.43325536517149
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "83697617.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C1C(c2ccc(Cl)cc2)CCCN1c1cncc2ccccc12",
+          "registration_smiles_raw": "Clc1ccc(cc1)C1CCCN(C1=O)c1cncc2ccccc12",
+          "suspected_smiles_raw": "O=C1C(c2ccc(Cl)cc2)CCCN1c1cncc2ccccc12",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unresolved_mixture_racemate",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.106740810064722,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 78.20944246678516,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.106793246940152,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1418"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.50744795835805,
+          "derived_qualifier": "=",
+          "n_total_replicates": 2,
+          "n_uncensored_replicates": 2,
+          "replicate_conflict_flag": true,
+          "replicate_spread_log10": 0.5482160804969363,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0",
+            "r_curve_1"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1513,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.106793246940152,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 78.2,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-5507155c-1",
+        "compound_id": "moonshot-mpro:AAR-POS-5507155c-1",
+        "canonical_cid": "AAR-POS-5507155c-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "censored_upper_ic50_to_lower_pic50",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4754,
+          "key_column": "CID",
+          "key_value": "AAR-POS-5507155c-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2442,
+          "key_column": "batch_ID",
+          "key_value": "AAR-POS-5507155c-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 2116,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-POS-5507155c-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-POS-5507155c-1"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "CS(=O)(=O)c1ccc(N2CCNCC2)cc1",
+        "registration_smiles_raw": "CS(=O)(=O)c1ccc(cc1)N1CCNCC1",
+        "suspected_smiles_raw": "CS(=O)(=O)c1ccc(N2CCNCC2)cc1.Cl.Cl",
+        "shipment_smiles_raw": "Cl.Cl.CS(=O)(=O)C=1C=CC(=CC1)N2CCNCC2",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "KNQFDOLIXOOIGX-UHFFFAOYSA-N",
+        "structure_id_raw": "x2193"
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "AAR-POS-5507155c-1"
+        ],
+        "cdd_id": "CVD-0004472",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "99.49999999999997",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[99]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2442,
+              "weizmann_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_pic50_raw": "< 4.0"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 2116,
+              "ic50_uM_raw": "> 99.5",
+              "semiquant_raw": "Weak",
+              "hill_slope_raw": null,
+              "cdd_curve_class_raw": null
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "83.7760384953159",
+          "main_csv_r_curve_ic50_raw": "[83.7760384953159, 31.215627978691238]",
+          "r_curve_ic50_parsed_list": [
+            83.7760384953159,
+            31.215627978691238
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "76331314.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "CS(=O)(=O)c1ccc(N2CCNCC2)cc1.Cl.Cl",
+          "registration_smiles_raw": "CS(=O)(=O)c1ccc(cc1)N1CCNCC1",
+          "suspected_smiles_raw": "CS(=O)(=O)c1ccc(N2CCNCC2)cc1.Cl.Cl",
+          "structure_source": "suspected",
+          "structure_identity_status": "suspected_override",
+          "structure_disagreement_flag": true,
+          "structure_selection_rationale": "valid_suspected_smiles_override"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 99.49999999999997,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "censored_upper_bound",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "<",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 0,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": null,
+          "eligible_for_default_sali_mmp": false,
+          "source_measurement_ids": [
+            "susp_row_2442"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.291254051827554,
+          "derived_qualifier": "=",
+          "n_total_replicates": 2,
+          "n_uncensored_replicates": 2,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.42874774384346015,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0",
+            "r_curve_1"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 2116,
+            "semiquant_raw": "Weak",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.002176919254275,
+              "derived_qualifier": "<",
+              "is_censored": true,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 99.5,
+              "raw_units": "uM",
+              "raw_qualifier": ">"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-RCN-28a8122f-1",
+        "compound_id": "moonshot-mpro:AAR-RCN-28a8122f-1",
+        "canonical_cid": "AAR-RCN-28a8122f-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "censored_upper_ic50_to_lower_pic50",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 13231,
+          "key_column": "CID",
+          "key_value": "AAR-RCN-28a8122f-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1817,
+          "key_column": "batch_ID",
+          "key_value": "AAR-RCN-28a8122f-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1890,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-RCN-28a8122f-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 4,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-RCN-28a8122f-1"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "N#Cc1nccn1CCc1cccc(Cl)c1",
+        "registration_smiles_raw": "Clc1cccc(CCn2ccnc2C#N)c1",
+        "suspected_smiles_raw": "N#Cc1nccn1CCc1cccc(Cl)c1",
+        "shipment_smiles_raw": "ClC=1C=CC=C(CCN2C=CN=C2C#N)C1",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "CRUDBNSNSVVBOH-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "AAR-RCN-28a8122f-1"
+        ],
+        "cdd_id": "CVD-0012816",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "99.49999999999997",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[99]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1817,
+              "weizmann_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_pic50_raw": "< 4.0"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1890,
+              "ic50_uM_raw": "> 99.5",
+              "semiquant_raw": "Weak",
+              "hill_slope_raw": "1.71",
+              "cdd_curve_class_raw": "3.0"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "99.0",
+          "main_csv_r_curve_ic50_raw": "[99]",
+          "r_curve_ic50_parsed_list": [
+            99.0
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "81156851.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "N#Cc1nccn1CCc1cccc(Cl)c1",
+          "registration_smiles_raw": "Clc1cccc(CCn2ccnc2C#N)c1",
+          "suspected_smiles_raw": "N#Cc1nccn1CCc1cccc(Cl)c1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 99.49999999999997,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "censored_upper_bound",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "<",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 0,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": null,
+          "eligible_for_default_sali_mmp": false,
+          "source_measurement_ids": [
+            "susp_row_1817"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.00436480540245,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1890,
+            "semiquant_raw": "Weak",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.002176919254275,
+              "derived_qualifier": "<",
+              "is_censored": true,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 99.5,
+              "raw_units": "uM",
+              "raw_qualifier": ">"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-c59291d4-5",
+        "compound_id": "moonshot-mpro:ALP-POS-c59291d4-5",
+        "canonical_cid": "ALP-POS-c59291d4-5",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "censored_lower_ic50_to_upper_pic50",
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 6601,
+          "key_column": "CID",
+          "key_value": "ALP-POS-c59291d4-5"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2056,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-c59291d4-5"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 2019,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-c59291d4-5"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 65,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-c59291d4-5"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1551,
+          "key_column": "molecule",
+          "key_value": "76741792"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 2223,
+          "key_column": "molecule",
+          "key_value": "76741792"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(Oc1cncc(Cl)c1)c1cccc2[nH]ccc12",
+        "registration_smiles_raw": "Clc1cncc(OC(=O)c2cccc3[nH]ccc23)c1",
+        "suspected_smiles_raw": "O=C(Oc1cncc(Cl)c1)c1cccc2[nH]ccc12",
+        "shipment_smiles_raw": "ClC=1C=NC=C(OC(=O)C=2C=CC=C3NC=CC23)C1",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "BOSZJNSICHFHMA-UHFFFAOYSA-N",
+        "structure_id_raw": "x10812"
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-c59291d4-5"
+        ],
+        "cdd_id": "CVD-0006354",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "0.049999999999999996",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2056,
+              "weizmann_ic50_uM_raw": "< 0.0500",
+              "weizmann_avg_ic50_uM_raw": "< 0.0500",
+              "weizmann_avg_pic50_raw": "> 7.3"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 2019,
+              "ic50_uM_raw": "< 0.0500",
+              "semiquant_raw": "Strong",
+              "hill_slope_raw": "2.82",
+              "cdd_curve_class_raw": "2.3"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "0.05572576481639238",
+          "main_csv_r_curve_ic50_raw": "[0.05572576481639238]",
+          "r_curve_ic50_parsed_list": [
+            0.05572576481639238
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "76741792.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 1551,
+              "cdd_record_id": 433653081,
+              "molecule": 76741792,
+              "batch": 78210836,
+              "run": 390888,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 0.99,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 2223,
+              "cdd_record_id": 433654124,
+              "molecule": 76741792,
+              "batch": 78210836,
+              "run": 390888,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.93,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(Oc1cncc(Cl)c1)c1cccc2[nH]ccc12",
+          "registration_smiles_raw": "Clc1cncc(OC(=O)c2cccc3[nH]ccc23)c1",
+          "suspected_smiles_raw": "O=C(Oc1cncc(Cl)c1)c1cccc2[nH]ccc12",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 7.301029995663981,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 0.049999999999999996,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "censored_lower_bound",
+          "derived_value": 7.301029995663981,
+          "derived_qualifier": ">",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 0,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": null,
+          "eligible_for_default_sali_mmp": false,
+          "source_measurement_ids": [
+            "susp_row_2056"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 7.253943962268819,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 2019,
+            "semiquant_raw": "Strong",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 7.301029995663981,
+              "derived_qualifier": ">",
+              "is_censored": true,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 0.05,
+              "raw_units": "uM",
+              "raw_qualifier": "<"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-79636100-2",
+        "compound_id": "moonshot-mpro:ALP-POS-79636100-2",
+        "canonical_cid": "ALP-POS-79636100-2",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "unconvertible_qualitative_ic50_text"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 14443,
+          "key_column": "CID",
+          "key_value": "ALP-POS-79636100-2"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1489,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-79636100-2"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc43)c2c1",
+        "registration_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc34)c2c1",
+        "suspected_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc43)c2c1",
+        "shipment_smiles_raw": "COC=1C=CC=2C(N)=NN(C(=O)C3CCOC=4C=CC(Cl)=CC34)C2C1",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "MAJXFJOPQNQUFY-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-79636100-2"
+        ],
+        "cdd_id": "CVD-0013916",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": null,
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1489,
+              "weizmann_ic50_uM_raw": "(IC50 could not be calculated)",
+              "weizmann_avg_ic50_uM_raw": null,
+              "weizmann_avg_pic50_raw": null
+            }
+          ],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "62.09005095200262",
+          "main_csv_r_curve_ic50_raw": "[62.09005095200262]",
+          "r_curve_ic50_parsed_list": [
+            62.09005095200262
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "83277249.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc43)c2c1",
+          "registration_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc34)c2c1",
+          "suspected_smiles_raw": "COc1ccc2c(N)nn(C(=O)C3CCOc4ccc(Cl)cc43)c2c1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unresolved_mixture_racemate",
+        "main_f_avg_derived": null,
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.206977983765476,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-0daf6b7e-13",
+        "compound_id": "moonshot-mpro:AAR-POS-0daf6b7e-13",
+        "canonical_cid": "LON-WEI-8f408cad-7",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4676,
+          "key_column": "CID",
+          "key_value": "AAR-POS-0daf6b7e-13"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 121,
+          "key_column": "molecule",
+          "key_value": "75710011"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 281,
+          "key_column": "molecule",
+          "key_value": "75710011"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 449,
+          "key_column": "molecule",
+          "key_value": "75710011"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 609,
+          "key_column": "molecule",
+          "key_value": "75710011"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(CCl)N1CCN(Cc2ccsc2)CC1",
+        "registration_smiles_raw": "O=C(CCl)N1CCN(Cc2ccsc2)CC1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "WPOQXWCCIJIZAH-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0001869",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "3.5058264235437653",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "1.1373022078360642",
+          "main_csv_r_curve_ic50_raw": "[1.1373022078360642]",
+          "r_curve_ic50_parsed_list": [
+            1.1373022078360642
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75710011.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 121,
+              "cdd_record_id": 415938321,
+              "molecule": 75710011,
+              "batch": 76913717,
+              "run": 369795,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 281,
+              "cdd_record_id": 415938481,
+              "molecule": 75710011,
+              "batch": 76913717,
+              "run": 369795,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.99,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 449,
+              "cdd_record_id": 417357617,
+              "molecule": 75710011,
+              "batch": 77780116,
+              "run": 371698,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 609,
+              "cdd_record_id": 417357937,
+              "molecule": 75710011,
+              "batch": 77780116,
+              "run": 371698,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.99,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(CCl)N1CCN(Cc2ccsc2)CC1",
+          "registration_smiles_raw": "O=C(CCl)N1CCN(Cc2ccsc2)CC1",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 5.455209590000138,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 3.5058264235437653,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.944124117760533,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-0daf6b7e-17",
+        "compound_id": "moonshot-mpro:AAR-POS-0daf6b7e-17",
+        "canonical_cid": "LON-WEI-8f408cad-5",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4680,
+          "key_column": "CID",
+          "key_value": "AAR-POS-0daf6b7e-17"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 120,
+          "key_column": "molecule",
+          "key_value": "75710010"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 280,
+          "key_column": "molecule",
+          "key_value": "75710010"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 448,
+          "key_column": "molecule",
+          "key_value": "75710010"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 608,
+          "key_column": "molecule",
+          "key_value": "75710010"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "O=C(CCl)N1CCN(Cc2cccs2)CC1",
+        "registration_smiles_raw": "O=C(CCl)N1CCN(Cc2cccs2)CC1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "CNYRPLHEARDSQA-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0001868",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "6.217158465249764",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "3.3163834595746953",
+          "main_csv_r_curve_ic50_raw": "[3.3163834595746953]",
+          "r_curve_ic50_parsed_list": [
+            3.3163834595746953
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75710010.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 120,
+              "cdd_record_id": 415938320,
+              "molecule": 75710010,
+              "batch": 76913715,
+              "run": 369795,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 280,
+              "cdd_record_id": 415938480,
+              "molecule": 75710010,
+              "batch": 76913715,
+              "run": 369795,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 448,
+              "cdd_record_id": 417357615,
+              "molecule": 75710010,
+              "batch": 77780120,
+              "run": 371698,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 608,
+              "cdd_record_id": 417357935,
+              "molecule": 75710010,
+              "batch": 77780120,
+              "run": 371698,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 1.0,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "O=C(CCl)N1CCN(Cc2cccs2)CC1",
+          "registration_smiles_raw": "O=C(CCl)N1CCN(Cc2cccs2)CC1",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 5.206408063031317,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 6.217158465249764,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.479335259560511,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-0daf6b7e-3",
+        "compound_id": "moonshot-mpro:AAR-POS-0daf6b7e-3",
+        "canonical_cid": "WAR-XCH-79d12f6e-6",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4666,
+          "key_column": "CID",
+          "key_value": "AAR-POS-0daf6b7e-3"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 903,
+          "key_column": "molecule",
+          "key_value": "75711895"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1287,
+          "key_column": "molecule",
+          "key_value": "75711895"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "Cc1ccc(C)c(S(=O)(=O)N2CCN(C(=O)CCl)CC2)c1",
+        "registration_smiles_raw": "Cc1ccc(C)c(S(=O)(=O)N2CCN(C(=O)CCl)CC2)c1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "YKYWKHQEHNHAJT-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0003751",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "True",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "14.21648545201915",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "1.6233689029944816",
+          "main_csv_r_curve_ic50_raw": "[1.6233689029944816]",
+          "r_curve_ic50_parsed_list": [
+            1.6233689029944816
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75711895.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 903,
+              "cdd_record_id": 420989646,
+              "molecule": 75711895,
+              "batch": 76915798,
+              "run": 377153,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 0.99,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 1287,
+              "cdd_record_id": 420990308,
+              "molecule": 75711895,
+              "batch": 76915798,
+              "run": 377153,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.98,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "Cc1ccc(C)c(S(=O)(=O)N2CCN(C(=O)CCl)CC2)c1",
+          "registration_smiles_raw": "Cc1ccc(C)c(S(=O)(=O)N2CCN(C(=O)CCl)CC2)c1",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.847207755044236,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 14.21648545201915,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.789582777567664,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-POS-d2a4d1df-27",
+        "compound_id": "moonshot-mpro:AAR-POS-d2a4d1df-27",
+        "canonical_cid": "AAR-POS-d2a4d1df-27",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "covalent_warhead_vs_asap_noncovalent_contradiction"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 4736,
+          "key_column": "CID",
+          "key_value": "AAR-POS-d2a4d1df-27"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 2426,
+          "key_column": "batch_ID",
+          "key_value": "AAR-POS-d2a4d1df-27"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 2115,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-POS-d2a4d1df-27"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_achiral_enantiopure_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 3,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-POS-d2a4d1df-27"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "Cc1ccc(S(=O)(=O)N2CCN(C(=O)CCl)CC2)cc1",
+        "registration_smiles_raw": "Cc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)CCl",
+        "suspected_smiles_raw": "Cc1ccc(S(=O)(=O)N2CCN(C(=O)CCl)CC2)cc1",
+        "shipment_smiles_raw": "CC=1C=CC(=CC1)S(=O)(=O)N2CCN(CC2)C(=O)CCl",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "VXKRRLAIQCSGHI-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "AAR-POS-d2a4d1df-27"
+        ],
+        "cdd_id": "CVD-0004492",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "False",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "False",
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "21.026215249719254",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 2426,
+              "weizmann_ic50_uM_raw": null,
+              "weizmann_avg_ic50_uM_raw": "21.0",
+              "weizmann_avg_pic50_raw": "4.7"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 2115,
+              "ic50_uM_raw": "21.0",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.45",
+              "cdd_curve_class_raw": "1.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "76331334.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "Cc1ccc(S(=O)(=O)N2CCN(C(=O)CCl)CC2)cc1",
+          "registration_smiles_raw": "Cc1ccc(cc1)S(=O)(=O)N1CCN(CC1)C(=O)CCl",
+          "suspected_smiles_raw": "Cc1ccc(S(=O)(=O)N2CCN(C(=O)CCl)CC2)cc1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.677238893936947,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 21.026215249719254,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 2115,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.6777807052660805,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 21.0,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALP-POS-568d9d36-1",
+        "compound_id": "moonshot-mpro:ALP-POS-568d9d36-1",
+        "canonical_cid": "ALP-POS-568d9d36-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "covalent_warhead_acrylamide",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 14441,
+          "key_column": "CID",
+          "key_value": "ALP-POS-568d9d36-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1490,
+          "key_column": "batch_ID",
+          "key_value": "ALP-POS-568d9d36-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1609,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALP-POS-568d9d36-1"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "C=CC(=O)N(c1ccc(I)cc1)C(C(=O)Nc1ccc(Cl)cc1)c1cncnc1",
+        "registration_smiles_raw": "Clc1ccc(NC(=O)C(N(C(=O)C=C)c2ccc(I)cc2)c2cncnc2)cc1",
+        "suspected_smiles_raw": "C=CC(=O)N(c1ccc(I)cc1)C(C(=O)Nc1ccc(Cl)cc1)c1cncnc1",
+        "shipment_smiles_raw": "ClC=1C=CC(NC(=O)C(N(C(=O)C=C)C=2C=CC(I)=CC2)C=3C=NC=NC3)=CC1",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "VVABZIZCFLMRHI-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALP-POS-568d9d36-1"
+        ],
+        "cdd_id": "CVD-0013915",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "True",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "26.27440663982148",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1490,
+              "weizmann_ic50_uM_raw": "26.3",
+              "weizmann_avg_ic50_uM_raw": "26.3",
+              "weizmann_avg_pic50_raw": "4.6"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1609,
+              "ic50_uM_raw": "26.3",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.38",
+              "cdd_curve_class_raw": "2.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "2.752391386984",
+          "main_csv_r_curve_ic50_raw": "[2.752391386984]",
+          "r_curve_ic50_parsed_list": [
+            2.752391386984
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "83277248.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "C=CC(=O)N(c1ccc(I)cc1)C(C(=O)Nc1ccc(Cl)cc1)c1cncnc1",
+          "registration_smiles_raw": "Clc1ccc(NC(=O)C(N(C(=O)C=C)c2ccc(I)cc2)c2cncnc2)cc1",
+          "suspected_smiles_raw": "C=CC(=O)N(c1ccc(I)cc1)C(C(=O)Nc1ccc(Cl)cc1)c1cncnc1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unresolved_mixture_racemate",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.580467082948095,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 26.27440663982148,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.580044251510242,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "susp_row_1490"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.560289809854556,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1609,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.580044251510242,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 26.3,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "BRU-LEF-ae0885ba-1",
+        "compound_id": "moonshot-mpro:BRU-LEF-ae0885ba-1",
+        "canonical_cid": "DAR-DIA-fb20be43-4",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "covalent_warhead_nitrile",
+        "dual_fluorescence_and_rapidfire",
+        "has_nephelometry_20_100_uM"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 2225,
+          "key_column": "CID",
+          "key_value": "BRU-LEF-ae0885ba-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 1607,
+          "key_column": "molecule",
+          "key_value": "75708606"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "lib/scr/solubility_data.json",
+          "json_record_index": 2279,
+          "key_column": "molecule",
+          "key_value": "75708606"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "CCNc1ncc(C#N)cc1CN1CCN(C(=O)CCl)CC1",
+        "registration_smiles_raw": "CCNc1ncc(C#N)cc1CN1CCN(C(=O)CCl)CC1",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "LEGWKCQAECEARJ-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0000464",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": "True",
+        "covalent_warhead_col28": "True",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "True",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": "True",
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "3.2163850512181607",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "1.6399940173981138",
+          "main_csv_r_curve_ic50_raw": "[1.6399940173981138]",
+          "r_curve_ic50_parsed_list": [
+            1.6399940173981138
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "75708606.0",
+          "solubility_data_json_records": [
+            {
+              "json_record_index": 1607,
+              "cdd_record_id": 433653193,
+              "molecule": 75708606,
+              "batch": 76912623,
+              "run": 390888,
+              "test_concentration_uM": 20.0,
+              "readout_555388_value": 0.98,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            },
+            {
+              "json_record_index": 2279,
+              "cdd_record_id": 433654236,
+              "molecule": 75708606,
+              "batch": 76912623,
+              "run": 390888,
+              "test_concentration_uM": 100.0,
+              "readout_555388_value": 0.95,
+              "readout_555388_note": "(n=1)",
+              "qualitative_554989_value": "high"
+            }
+          ]
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": "99.0",
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "CCNc1ncc(C#N)cc1CN1CCN(C(=O)CCl)CC1",
+          "registration_smiles_raw": "CCNc1ncc(C#N)cc1CN1CCN(C(=O)CCl)CC1",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "achiral",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 5.492631965020244,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 3.2163850512181607,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 5.785157736230183,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ADA-UCB-dc2b944c-13",
+        "compound_id": "moonshot-mpro:ADA-UCB-dc2b944c-13",
+        "canonical_cid": "MAT-POS-8a69d52e-6",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "defined_single_isomer",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 14286,
+          "key_column": "CID",
+          "key_value": "ADA-UCB-dc2b944c-13"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "C[C@@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+        "registration_smiles_raw": "C[C@@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "SGXOKACJPFKOBB-BLVKFPJESA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0013208",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "99.49999999999997",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[99]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "35.12635706046392",
+          "main_csv_r_curve_ic50_raw": "[35.12635706046392, 45.448872401924326]",
+          "r_curve_ic50_parsed_list": [
+            35.12635706046392,
+            45.448872401924326
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "81928928.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "C[C@@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+          "registration_smiles_raw": "C[C@@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "defined_single_isomer",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 99.49999999999997,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.39842188781661,
+          "derived_qualifier": "=",
+          "n_total_replicates": 2,
+          "n_uncensored_replicates": 2,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.11189000110356417,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0",
+            "r_curve_1"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ADA-UCB-dc2b944c-14",
+        "compound_id": "moonshot-mpro:ADA-UCB-dc2b944c-14",
+        "canonical_cid": "MAT-POS-8a69d52e-5",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "defined_single_isomer",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 14287,
+          "key_column": "CID",
+          "key_value": "ADA-UCB-dc2b944c-14"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "C[C@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+        "registration_smiles_raw": "C[C@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+        "suspected_smiles_raw": null,
+        "shipment_smiles_raw": null,
+        "why_suspected_smiles": null,
+        "inchikey_raw": "SGXOKACJPFKOBB-BUXKBTBVSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [],
+        "batch_ids": [],
+        "cdd_id": "CVD-0013296",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": false,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "99.49999999999997",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[99]",
+          "suspected_csv_weizmann_rows": [],
+          "asap_noncovalent_rows": []
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "79.56965939537184",
+          "main_csv_r_curve_ic50_raw": "[79.56965939537184]",
+          "r_curve_ic50_parsed_list": [
+            79.56965939537184
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "81929016.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "C[C@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+          "registration_smiles_raw": "C[C@H]1COc2ccc(Cl)cc2[C@H]1C(=O)Nc1cncc2ccccc12",
+          "suspected_smiles_raw": null,
+          "structure_source": "registration",
+          "structure_identity_status": "registration_only",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "registration_only_no_suspected_smiles"
+        },
+        "effective_stereo_status": "defined_single_isomer",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 99.49999999999997,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.099252500969047,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": []
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "AAR-RCN-78cf61f7-1",
+        "compound_id": "moonshot-mpro:AAR-RCN-78cf61f7-1",
+        "canonical_cid": "AAR-RCN-78cf61f7-1",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "unresolved_mixture_racemate",
+        "dual_fluorescence_and_rapidfire"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 13238,
+          "key_column": "CID",
+          "key_value": "AAR-RCN-78cf61f7-1"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 1811,
+          "key_column": "batch_ID",
+          "key_value": "AAR-RCN-78cf61f7-1"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 1884,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "AAR-RCN-78cf61f7-1"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+        "registration_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+        "suspected_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+        "shipment_smiles_raw": "CC(CN1C=CN=C1C#N)C=2C=CC=C(Cl)C2",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "KNSNYOJEQVLSIB-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "AAR-RCN-78cf61f7-1"
+        ],
+        "cdd_id": "CVD-0012822",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "99.49999999999997",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[99]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 1811,
+              "weizmann_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_ic50_uM_raw": "> 99.5",
+              "weizmann_avg_pic50_raw": "< 4.0"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 1884,
+              "ic50_uM_raw": "> 99.5",
+              "semiquant_raw": "Weak",
+              "hill_slope_raw": null,
+              "cdd_curve_class_raw": null
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": "99.0",
+          "main_csv_r_curve_ic50_raw": "[99]",
+          "r_curve_ic50_parsed_list": [
+            99.0
+          ]
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "81156857.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+          "registration_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+          "suspected_smiles_raw": "CC(Cn1ccnc1C#N)c1cccc(Cl)c1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unresolved_mixture_racemate",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 99.49999999999997,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": {
+          "summary_status": "censored_upper_bound",
+          "derived_value": 4.002176919254275,
+          "derived_qualifier": "<",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 0,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": null,
+          "eligible_for_default_sali_mmp": false,
+          "source_measurement_ids": [
+            "susp_row_1811"
+          ]
+        },
+        "rapidfire_replicate_summary": {
+          "summary_status": "uncensored_median",
+          "derived_value": 4.00436480540245,
+          "derived_qualifier": "=",
+          "n_total_replicates": 1,
+          "n_uncensored_replicates": 1,
+          "replicate_conflict_flag": false,
+          "replicate_spread_log10": 0.0,
+          "eligible_for_default_sali_mmp": true,
+          "source_measurement_ids": [
+            "r_curve_0"
+          ]
+        },
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 1884,
+            "semiquant_raw": "Weak",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 4.002176919254275,
+              "derived_qualifier": "<",
+              "is_censored": true,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 99.5,
+              "raw_units": "uM",
+              "raw_qualifier": ">"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "identity": {
+        "campaign_id": "moonshot_mpro",
+        "campaign_slug": "moonshot-mpro",
+        "source_compound_id": "ALF-EVA-07677224-7",
+        "compound_id": "moonshot-mpro:ALF-EVA-07677224-7",
+        "canonical_cid": "ALF-EVA-07677224-7",
+        "identity_scheme": "campaign_slug_prefixed_v1"
+      },
+      "edge_case_tags": [
+        "unresolved_mixture_racemate"
+      ],
+      "source_trace": [
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "covid_submissions_all_info.csv",
+          "csv_data_row_index": 18005,
+          "key_column": "CID",
+          "key_value": "ALF-EVA-07677224-7"
+        },
+        {
+          "source_id": "postera_covid_moonshot_submissions",
+          "filename": "suspected_SMILES.csv",
+          "csv_data_row_index": 843,
+          "key_column": "batch_ID",
+          "key_value": "ALF-EVA-07677224-7"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 758,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALF-EVA-07677224-7"
+        },
+        {
+          "source_id": "asap_covid_moonshot_data_clean",
+          "filename": "cdd_noncovalent_dates_2023_10_18_filt.csv",
+          "csv_data_row_index": 759,
+          "key_column": "Canonical_PostEra_ID",
+          "key_value": "ALF-EVA-07677224-7"
+        }
+      ],
+      "observed_structures": {
+        "main_csv_smiles_raw": "COC1(CS(=O)(=O)N2Cc3ccc(Cl)cc3C(C(=O)Nc3cncc4ccccc34)C2)CC1",
+        "registration_smiles_raw": "COC1(CS(=O)(=O)N2CC(C(=O)Nc3cncc4ccccc34)c3cc(Cl)ccc3C2)CC1",
+        "suspected_smiles_raw": "COC1(CS(=O)(=O)N2Cc3ccc(Cl)cc3C(C(=O)Nc3cncc4ccccc34)C2)CC1",
+        "shipment_smiles_raw": "COC1(CS(=O)(=O)N2CC(C(=O)NC=3C=NC=C4C=CC=CC34)C=5C=C(Cl)C=CC5C2)CC1",
+        "why_suspected_smiles": "shipment_SMILES",
+        "inchikey_raw": "XRLQZDQTHAVICV-UHFFFAOYSA-N",
+        "structure_id_raw": null
+      },
+      "observed_chiral_provenance": {
+        "batch_numbers": [
+          "1"
+        ],
+        "batch_ids": [
+          "ALF-EVA-07677224-7"
+        ],
+        "cdd_id": "CVD-0017487",
+        "chiral_separation_performed": null,
+        "chiral_separation_batch_id_available": false,
+        "enantiomer_fraction_label_available": false,
+        "chiral_provenance_confidence": "none",
+        "eligible_for_chirality_cliff_unknown_abs": false,
+        "evidence_note": "No structured chiral-separation status, batch ID, or opposing enantiomer fraction label exists in the 5 inspected pinned source files; chiral_separation_performed is unknown (null), not false."
+      },
+      "observed_mechanism_flags": {
+        "covalent_fragment": null,
+        "covalent_warhead_col28": "False",
+        "covalent_warhead_col249": null,
+        "acrylamide": "False",
+        "acrylamide_adduct": "False",
+        "chloroacetamide": "False",
+        "chloroacetamide_adduct": "False",
+        "vinylsulfonamide": "False",
+        "nitrile": null,
+        "present_in_asap_cdd_noncovalent": true,
+        "covalent_linkage_status_from_csv": "unknown"
+      },
+      "observed_raw_measurements": {
+        "moonshot_fluorescence_mpro": {
+          "main_csv_f_avg_ic50_raw": "0.10111393614645448",
+          "main_csv_f_avg_pic50_raw": null,
+          "main_csv_f_curve_ic50_raw": "[nan, nan]",
+          "suspected_csv_weizmann_rows": [
+            {
+              "csv_data_row_index": 843,
+              "weizmann_ic50_uM_raw": null,
+              "weizmann_avg_ic50_uM_raw": "0.101",
+              "weizmann_avg_pic50_raw": "7.0"
+            }
+          ],
+          "asap_noncovalent_rows": [
+            {
+              "csv_data_row_index": 758,
+              "ic50_uM_raw": "0.107",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.09",
+              "cdd_curve_class_raw": "1.1"
+            },
+            {
+              "csv_data_row_index": 759,
+              "ic50_uM_raw": "0.0949",
+              "semiquant_raw": "Quant",
+              "hill_slope_raw": "1.06",
+              "cdd_curve_class_raw": "2.1"
+            }
+          ]
+        },
+        "moonshot_rapidfire_mpro": {
+          "main_csv_r_avg_ic50_raw": null,
+          "main_csv_r_curve_ic50_raw": null,
+          "r_curve_ic50_parsed_list": []
+        },
+        "nephelometry_solubility": {
+          "main_csv_rel_sol_20_uM_raw": null,
+          "main_csv_rel_sol_100_uM_raw": null,
+          "cdd_mol_id": "93275350.0",
+          "solubility_data_json_records": []
+        },
+        "counter_and_biophysical": {
+          "trypsin_ic50_raw": null,
+          "nmr_std_ratio_raw": null
+        }
+      },
+      "contract_evaluation": {
+        "structure_selection": {
+          "excluded_reason": null,
+          "selected_smiles_raw": "COC1(CS(=O)(=O)N2Cc3ccc(Cl)cc3C(C(=O)Nc3cncc4ccccc34)C2)CC1",
+          "registration_smiles_raw": "COC1(CS(=O)(=O)N2CC(C(=O)Nc3cncc4ccccc34)c3cc(Cl)ccc3C2)CC1",
+          "suspected_smiles_raw": "COC1(CS(=O)(=O)N2Cc3ccc(Cl)cc3C(C(=O)Nc3cncc4ccccc34)C2)CC1",
+          "structure_source": "suspected",
+          "structure_identity_status": "confirmed",
+          "structure_disagreement_flag": false,
+          "structure_selection_rationale": "suspected_and_registration_canonically_identical"
+        },
+        "effective_stereo_status": "unresolved_mixture_racemate",
+        "main_f_avg_derived": {
+          "derived_activity_type": "pIC50",
+          "derived_value": 6.995188983139008,
+          "derived_qualifier": "=",
+          "is_censored": false,
+          "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+          "raw_value": 0.10111393614645448,
+          "raw_units": "uM",
+          "raw_qualifier": "="
+        },
+        "fluorescence_weizmann_replicate_summary": null,
+        "rapidfire_replicate_summary": null,
+        "asap_noncovalent_derived": [
+          {
+            "csv_data_row_index": 758,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 6.97061622231479,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 0.107,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          },
+          {
+            "csv_data_row_index": 759,
+            "semiquant_raw": "Quant",
+            "converted": {
+              "derived_activity_type": "pIC50",
+              "derived_value": 7.022733787572707,
+              "derived_qualifier": "=",
+              "is_censored": false,
+              "conversion_formula": "pIC50 = 6 - log10(IC50_uM)",
+              "raw_value": 0.0949,
+              "raw_units": "uM",
+              "raw_qualifier": "="
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

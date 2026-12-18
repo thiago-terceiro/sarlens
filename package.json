@@ -1,0 +1,22 @@
+{
+  "name": "sarlens",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "pnpm -r test",
+    "lint:py": "uv run --directory etl ruff check . && uv run --directory apps/api ruff check .",
+    "typecheck:py": "uv run --directory etl mypy . && uv run --directory apps/api mypy .",
+    "test:py:etl": "uv run --directory etl pytest",
+    "test:py:api": "uv run --directory apps/api pytest",
+    "test:py": "uv run --directory etl pytest && uv run --directory apps/api pytest"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.8.2"
+  }
+}
