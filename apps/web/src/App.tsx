@@ -1,13 +1,60 @@
 import { CONTRACTS_STATUS } from "@sarlens/contracts";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CohortOverview } from "./components/explorer/CohortOverview";
+import { CompoundDetailInspector } from "./components/explorer/CompoundDetailInspector";
+import { StatusBadge } from "./components/explorer/StatusBadge";
 import { getRuntimeConfig } from "./config/env";
+import {
+  ALL_COHORT_COMPOUNDS,
+  edge25Fixture,
+  sourceProvenanceFixture,
+} from "./data/moonshotEdge25";
+import { RENDERED_STRUCTURE_COUNT } from "./data/structureSvgs";
 
 export function App() {
   const runtimeConfig = getRuntimeConfig();
+  const [selectedCompoundId, setSelectedCompoundId] = useState<string | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const wasInspectorOpenRef = useRef<boolean>(false);
+
+  const selectedCompound =
+    selectedCompoundId === null
+      ? null
+      : (ALL_COHORT_COMPOUNDS.find(
+          (item) => item.record.identity.compound_id === selectedCompoundId,
+        ) ?? null);
+
+  useEffect(() => {
+    const isOpen = selectedCompoundId !== null;
+    if (wasInspectorOpenRef.current && !isOpen) {
+      lastTriggerRef.current?.focus();
+    }
+    wasInspectorOpenRef.current = isOpen;
+  }, [selectedCompoundId]);
+
+  const handleInspectCompound = useCallback(
+    (compoundId: string, triggerElement: HTMLButtonElement) => {
+      lastTriggerRef.current = triggerElement;
+      setSelectedCompoundId(compoundId);
+    },
+    [],
+  );
+
+  const handleCloseInspector = useCallback(() => {
+    setSelectedCompoundId(null);
+  }, []);
+
+  const handleSelectIndex = useCallback((nextCohortIndex: number) => {
+    const target = ALL_COHORT_COMPOUNDS[nextCohortIndex - 1];
+    if (target) {
+      setSelectedCompoundId(target.record.identity.compound_id);
+    }
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="border-b border-slate-300 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
@@ -16,73 +63,54 @@ export function App() {
               SL
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900">SARLens</h1>
+              <h1 className="text-lg font-bold tracking-tight text-slate-950">
+                SARLens · Moonshot Evidence Explorer
+              </h1>
               <p className="text-sm text-slate-700">
-                Structure–Activity &amp; 3D Binding Landscape Workbench
+                Local-Only Read-Only Audit Workbench — 25 COVID Moonshot Edge-Case Compounds
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-md border border-slate-400 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-900">
-            Foundation · T01
-          </span>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge label="Read-Only · Local Fixtures" tone="info" symbol="ℹ" />
+            <StatusBadge
+              label={`${RENDERED_STRUCTURE_COUNT} Static RDKit SVGs / 1 Excluded`}
+              tone="neutral"
+              symbol="•"
+            />
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-12 sm:px-6">
-        <section
-          aria-labelledby="empty-workspace-heading"
-          className="rounded-xl border border-slate-300 bg-white p-6 shadow-xs sm:p-8"
-        >
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-            Workspace Shell Ready
-          </p>
-          <h2
-            id="empty-workspace-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-slate-900"
-          >
-            No campaign dataset loaded
-          </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700">
-            The SARLens monorepo and web runtime are initialized. Domain schemas, ETL dataset
-            bundles, RDKit WASM workers, and the Evidence Explorer will be wired in downstream
-            milestones.
-          </p>
-
-          <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                Assets Base URL
-              </dt>
-              <dd className="mt-1 font-mono text-sm font-medium text-slate-900 break-all">
-                {runtimeConfig.assetsBaseUrl}
-              </dd>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                Contracts State
-              </dt>
-              <dd className="mt-1 font-mono text-sm font-medium text-slate-900">
-                {CONTRACTS_STATUS}
-              </dd>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-                Runtime Mode
-              </dt>
-              <dd className="mt-1 font-mono text-sm font-medium text-slate-900">
-                {runtimeConfig.appEnv}
-              </dd>
-            </div>
-          </dl>
-        </section>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
+        <CohortOverview
+          selectedCompoundId={selectedCompoundId}
+          onInspectCompound={handleInspectCompound}
+        />
       </main>
 
       <footer className="border-t border-slate-300 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-slate-700 sm:px-6">
-          <span>SARLens Open-Science SAR &amp; 3D Structural Workbench</span>
-          <span>Foundation Scaffold (T01)</span>
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-slate-700 sm:px-6">
+          <span>
+            Pinned sources: PostEra{" "}
+            <code>{edge25Fixture.provenance_ref.postera_commit_sha.slice(0, 8)}</code> · ASAP{" "}
+            <code>{edge25Fixture.provenance_ref.asap_commit_sha.slice(0, 8)}</code> ·{" "}
+            {sourceProvenanceFixture.ticket_id}
+          </span>
+          <span className="font-mono">
+            assets={runtimeConfig.assetsBaseUrl} · contracts={CONTRACTS_STATUS} · mode=
+            {runtimeConfig.appEnv}
+          </span>
         </div>
       </footer>
+
+      <CompoundDetailInspector
+        compound={selectedCompound}
+        totalCount={ALL_COHORT_COMPOUNDS.length}
+        onClose={handleCloseInspector}
+        onSelectIndex={handleSelectIndex}
+      />
     </div>
   );
 }
